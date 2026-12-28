@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "n_answers": 398,
+  "n_invalid": 0,
+  "n_pairs": 199,
+  "acc_negated": 0.914572864321608,
+  "acc_matched_non_negated": 0.949748743718593,
+  "gap_points": 3.5175879396984926,
+  "ci95_points": [
+    -1.507537688442211,
+    8.542713567839195
+  ],
+  "p_value": 0.22767723227677233,
+  "acc_all_negated_unmatched": 0.914572864321608,
+  "acc_all_non_negated_unmatched": 0.949748743718593
+}

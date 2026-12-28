@@ -34,6 +34,18 @@ python -m src.stability --model Qwen/Qwen2.5-1.5B-Instruct
 
 Runs on CPU (about 3 to 4 s per sentence for a 1.5B model, bfloat16), much faster on a GPU or Apple MPS. `run_llm` is resumable: sentences already in the output file are skipped. Without `--ids-file` it runs all 872 sentences.
 
+## First results (Qwen/Qwen2.5-1.5B-Instruct, 28/12/2026, CPU, bfloat16)
+
+| | accuracy |
+|---|---|
+| 199 negated sentences | 91.5% (17 errors) |
+| 199 matched non-negated sentences | 95.0% (10 errors) |
+| gap | 3.5 points, 95% CI [-1.5, 8.5] |
+| paired permutation test | p = 0.23 (exact McNemar test on the 25 discordant pairs: p = 0.23) |
+
+0 invalid answers out of 398. Stability: 50/50 identical answers on a second run.
+The gap goes in the expected direction but is below 5 points and not significant: H1 is not supported for this model with 199 pairs.
+
 ## Verification plan (manual checks)
 
 | Check | File to fill | Who |
