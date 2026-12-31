@@ -1,6 +1,6 @@
 # Does negation hurt zero-shot LLM sentiment classification?
 
-M2DS IP Paris, course *NLP and Large Language Models* (MDC_53607_EP, Ye Zhu). Group 24: Iman, Dimitri Abitbol, Aurèle Habbard.
+M2DS IP Paris, course *NLP and Large Language Models* (MDC_53607_EP, Ye Zhu). Group 24: Iman Bensalami, Dimitri Abitbol, Aurèle Habbard.
 
 ## Research question and hypothesis
 
