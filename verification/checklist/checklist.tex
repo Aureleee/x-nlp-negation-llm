@@ -1,0 +1,195 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern,microtype,longtable,booktabs,array,hyperref,enumitem,xcolor}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\cbox}{\fbox{\rule{0pt}{8pt}\hspace{18pt}}}
+\begin{document}
+{\Large\bfseries Vérification humaine du projet NLP (groupe 24)}\\[3pt]
+Négation et classification de sentiment zero-shot, SST-2. À remplir par Aurèle Habbard. Durée estimée : 45 min.
+
+\textbf{Comment faire.} Tu lis chaque ligne et tu écris ta réponse dans la case. Les parties B à F montrent ce que Claude a déjà vérifié : tu confirmes (\textbf{oui}) ou pas (\textbf{non} + une note). La partie A est faite \textbf{à l'aveugle} : tu classes toi-même 30 erreurs sans voir l'avis de Claude, qui n'est donné qu'à la fin (annexe). Ne regarde pas l'annexe avant d'avoir fini la partie A. On compare ensuite les deux et on calcule l'accord (kappa de Cohen), ce que prévoit notre plan de vérification.
+
+\section*{A. Classer 30 erreurs à l'aveugle (le plus important)}
+Pour chaque phrase, le modèle s'est trompé. Écris une lettre dans la case :
+\textbf{M} = erreur du modèle (le sentiment est clair et le modèle a faux) ;
+\textbf{A} = phrase ambiguë (mitigée, ironique, on peut hésiter) ;
+\textbf{Q} = label douteux (le label officiel SST-2 semble faux).
+
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{>{\raggedleft}p{0.5cm} p{12.4cm} p{2.0cm} c}
+\toprule \# & Phrase & label $\to$ prédit & M/A/Q\\ \midrule \endhead
+1 & not far beneath the surface , this reconfigured tale asks disturbing questions about those things we expect from military epics . \newline {\footnotesize\color{gray}SmolLM2, avec nég., id 517} & pos $\to$ neg & \cbox\\
+2 & nine queens is not only than a frighteningly capable debut and genre piece , but also a snapshot of a dangerous political situation on the verge of coming to a head . \newline {\footnotesize\color{gray}SmolLM2, avec nég., id 609} & pos $\to$ neg & \cbox\\
+3 & i do n't mind having my heartstrings pulled , but do n't treat me like a fool . \newline {\footnotesize\color{gray}Qwen, avec nég., id 411} & neg $\to$ pos & \cbox\\
+4 & moody , heartbreaking , and filmed in a natural , unforced style that makes its characters seem entirely convincing even when its script is not . \newline {\footnotesize\color{gray}SmolLM2, avec nég., id 117} & pos $\to$ neg & \cbox\\
+5 & one of creepiest , scariest movies to come along in a long , long time , easily rivaling blair witch or the others . \newline {\footnotesize\color{gray}SmolLM2, sans nég., id 73} & pos $\to$ neg & \cbox\\
+6 & a fitfully amusing romp that , if nothing else , will appeal to fans of malcolm in the middle and its pubescent star , frankie muniz . \newline {\footnotesize\color{gray}SmolLM2, avec nég., id 796} & pos $\to$ neg & \cbox\\
+7 & although german cooking does not come readily to mind when considering the world 's best cuisine , mostly martha could make deutchland a popular destination for hungry tourists . \newline {\footnotesize\color{gray}SmolLM2, avec nég., id 558} & pos $\to$ neg & \cbox\\
+8 & whether you like rap music or loathe it , you ca n't deny either the tragic loss of two young men in the prime of their talent or the power of this movie . \newline {\footnotesize\color{gray}SmolLM2, avec nég., id 235} & pos $\to$ neg & \cbox\\
+9 & ... an otherwise intense , twist-and-turn thriller that certainly should n't hurt talented young gaghan 's resume . \newline {\footnotesize\color{gray}SmolLM2, avec nég., id 793} & pos $\to$ neg & \cbox\\
+10 & this is wild surreal stuff , but brilliant and the camera just kind of sits there and lets you look at this and its like you 're going from one room to the next and none of them have any relation to the other . \newline {\footnotesize\color{gray}SmolLM2, avec nég., id 440} & pos $\to$ neg & \cbox\\
+11 & that dogged good will of the parents and ' vain ' jia 's defoliation of ego , make the film touching despite some doldrums . \newline {\footnotesize\color{gray}SmolLM2, sans nég., id 204} & pos $\to$ neg & \cbox\\
+12 & you do n't have to know about music to appreciate the film 's easygoing blend of comedy and romance . \newline {\footnotesize\color{gray}SmolLM2, avec nég., id 8} & pos $\to$ neg & \cbox\\
+13 & although laced with humor and a few fanciful touches , the film is a refreshingly serious look at young women . \newline {\footnotesize\color{gray}SmolLM2, sans nég., id 5} & pos $\to$ neg & \cbox\\
+14 & we root for ( clara and paul ) , even like them , though perhaps it 's an emotion closer to pity . \newline {\footnotesize\color{gray}Qwen, sans nég., id 13} & pos $\to$ neg & \cbox\\
+15 & nothing 's at stake , just a twisty double-cross you can smell a mile away -- still , the derivative nine queens is lots of fun . \newline {\footnotesize\color{gray}SmolLM2, avec nég., id 224} & pos $\to$ neg & \cbox\\
+16 & a movie that successfully crushes a best selling novel into a timeframe that mandates that you avoid the godzilla sized soda . \newline {\footnotesize\color{gray}SmolLM2, sans nég., id 509} & pos $\to$ neg & \cbox\\
+17 & in all , this is a watchable movie that 's not quite the memorable experience it might have been . \newline {\footnotesize\color{gray}Qwen, avec nég., id 672} & neg $\to$ pos & \cbox\\
+18 & it haunts you , you ca n't forget it , you admire its conception and are able to resolve some of the confusions you had while watching it . \newline {\footnotesize\color{gray}SmolLM2, avec nég., id 114} & pos $\to$ neg & \cbox\\
+19 & while there 's something intrinsically funny about sir anthony hopkins saying ' get in the car , bitch , ' this jerry bruckheimer production has little else to offer \newline {\footnotesize\color{gray}SmolLM2, sans nég., id 282} & pos $\to$ neg & \cbox\\
+20 & the movie achieves as great an impact by keeping these thoughts hidden as ... ( quills ) did by showing them . \newline {\footnotesize\color{gray}Qwen, sans nég., id 85} & pos $\to$ neg & \cbox\\
+21 & not since japanese filmmaker akira kurosawa 's ran have the savagery of combat and the specter of death been visualized with such operatic grandeur . \newline {\footnotesize\color{gray}SmolLM2, avec nég., id 236} & pos $\to$ neg & \cbox\\
+22 & something akin to a japanese alice through the looking glass , except that it seems to take itself far more seriously . \newline {\footnotesize\color{gray}SmolLM2, sans nég., id 448} & pos $\to$ neg & \cbox\\
+23 & not far beneath the surface , this reconfigured tale asks disturbing questions about those things we expect from military epics . \newline {\footnotesize\color{gray}Qwen, avec nég., id 517} & pos $\to$ neg & \cbox\\
+24 & ( d ) oes n't bother being as cloying or preachy as equivalent evangelical christian movies -- maybe the filmmakers know that the likely audience will already be among the faithful . \newline {\footnotesize\color{gray}SmolLM2, avec nég., id 358} & pos $\to$ neg & \cbox\\
+25 & based on a devilishly witty script by heather mcgowan and niels mueller , the film gets great laughs , but never at the expense of its characters \newline {\footnotesize\color{gray}SmolLM2, avec nég., id 788} & pos $\to$ neg & \cbox\\
+26 & the volatile dynamics of female friendship is the subject of this unhurried , low-key film that is so off-hollywood that it seems positively french in its rhythms and resonance . \newline {\footnotesize\color{gray}SmolLM2, sans nég., id 149} & pos $\to$ neg & \cbox\\
+27 & mr. tsai is a very original artist in his medium , and what time is it there ? \newline {\footnotesize\color{gray}SmolLM2, sans nég., id 52} & pos $\to$ neg & \cbox\\
+28 & and if you 're not nearly moved to tears by a couple of scenes , you 've got ice water in your veins . \newline {\footnotesize\color{gray}SmolLM2, avec nég., id 665} & pos $\to$ neg & \cbox\\
+29 & a full world has been presented onscreen , not some series of carefully structured plot points building to a pat resolution . \newline {\footnotesize\color{gray}SmolLM2, avec nég., id 248} & pos $\to$ neg & \cbox\\
+30 & it takes a certain kind of horror movie to qualify as ' worse than expected , ' but ghost ship somehow manages to do exactly that . \newline {\footnotesize\color{gray}Qwen, sans nég., id 580} & neg $\to$ pos & \cbox\\
+\bottomrule\end{longtable}\section*{B. Filtre de négation (60 phrases tirées au hasard)}
+Le filtre dit \textbf{1} si la phrase contient un des 12 mots : not, no, never, n't, nothing, nobody, none, nor, neither, nowhere, without, cannot. Vérifie que c'est juste. Claude a trouvé 10/10 phrases filtrées correctes et 3 négations \emph{implicites} manquées (256, 408, 824), hors liste.
+\begin{longtable}{>{\raggedleft}p{0.7cm} p{12.6cm} c c}
+\toprule id & Phrase (mots trouvés) & filtre & OK ?\\ \midrule \endhead
+864 & dull , lifeless , and amateurishly assembled . & 0 & \cbox\\
+394 & whether writer-director anne fontaine 's film is a ghost story , an account of a nervous breakdown , a trip down memory lane , all three or none of the above , it is as seductive as it is haunting . \textbf{[none]}\newline {\footnotesize\color{gray}Claude : cue "none" is a real negation, but it does not scope over the evaluation} & 1 & \cbox\\
+776 & as ' chick flicks ' go , this one is pretty miserable , resorting to string-pulling rather than legitimate character development and intelligent plotting . & 0 & \cbox\\
+430 & a breezy romantic comedy that has the punch of a good sitcom , while offering exceptionally well-detailed characters . & 0 & \cbox\\
+41 & this illuminating documentary transcends our preconceived vision of the holy land and its inhabitants , revealing the human complexities beneath . & 0 & \cbox\\
+265 & paid in full is so stale , in fact , that its most vibrant scene is one that uses clips from brian de palma 's scarface . & 0 & \cbox\\
+523 & a romantic comedy enriched by a sharp eye for manners and mores . & 0 & \cbox\\
+497 & the overall effect is less like a children 's movie than a recruitment film for future hollywood sellouts . & 0 & \cbox\\
+414 & it has charm to spare , and unlike many romantic comedies , it does not alienate either gender in the audience . \textbf{[not]} & 1 & \cbox\\
+802 & this nickleby thing might have more homosexual undertones than an eddie murphy film . & 0 & \cbox\\
+849 & trademark american triteness and simplicity are tossed out the window with the intelligent french drama that deftly explores the difficult relationship between a father and son . & 0 & \cbox\\
+310 & if you can stomach the rough content , it 's worth checking out for the performances alone . & 0 & \cbox\\
+488 & a cartoon that 's truly cinematic in scope , and a story that 's compelling and heartfelt -- even if the heart belongs to a big , four-legged herbivore . & 0 & \cbox\\
+366 & altogether , this is successful as a film , while at the same time being a most touching reconsideration of the familiar masterpiece . & 0 & \cbox\\
+597 & visually rather stunning , but ultimately a handsome-looking bore , the true creativity would have been to hide treasure planet entirely and completely reimagine it . & 0 & \cbox\\
+223 & corny , schmaltzy and predictable , but still manages to be kind of heartwarming , nonetheless . & 0 & \cbox\\
+516 & plays like a volatile and overlong w magazine fashion spread . & 0 & \cbox\\
+142 & what better message than ' love thyself ' could young women of any size receive ? & 0 & \cbox\\
+288 & the quality of the art combined with the humor and intelligence of the script allow the filmmakers to present the biblical message of forgiveness without it ever becoming preachy or syrupy . \textbf{[without]} & 1 & \cbox\\
+143 & a solid film ... but more conscientious than it is truly stirring . & 0 & \cbox\\
+773 & it 's a beautiful madness . & 0 & \cbox\\
+97 & no sophomore slump for director sam mendes , who segues from oscar winner to oscar-winning potential with a smooth sleight of hand . \textbf{[no]} & 1 & \cbox\\
+633 & still , as a visual treat , the film is almost unsurpassed . & 0 & \cbox\\
+818 & the only excitement comes when the credits finally roll and you get to leave the theater . & 0 & \cbox\\
+256 & rarely has so much money delivered so little entertainment .\newline {\footnotesize\color{gray}Claude : explicit cue: no; implicit negation ("rarely", "so little"), outside the cue list} & 0 & \cbox\\
+545 & from the opening scenes , it 's clear that all about the benjamins is a totally formulaic movie . & 0 & \cbox\\
+722 & too restrained to be a freak show , too mercenary and obvious to be cerebral , too dull and pretentious to be engaging ... the isle defies an easy categorization . & 0 & \cbox\\
+829 & teen movies have really hit the skids . & 0 & \cbox\\
+616 & there 's really only one good idea in this movie , but the director runs with it and presents it with an unforgettable visual panache . & 0 & \cbox\\
+150 & overall very good for what it 's trying to do . & 0 & \cbox\\
+317 & all-in-all , the film is an enjoyable and frankly told tale of a people who live among us , but not necessarily with us . \textbf{[not]} & 1 & \cbox\\
+101 & his last movie was poetically romantic and full of indelible images , but his latest has nothing going for it . \textbf{[nothing]} & 1 & \cbox\\
+747 & what 's surprising about full frontal is that despite its overt self-awareness , parts of the movie still manage to break past the artifice and thoroughly engage you . & 0 & \cbox\\
+75 & among the year 's most intriguing explorations of alientation . & 0 & \cbox\\
+870 & ... is an arthritic attempt at directing by callie khouri . & 0 & \cbox\\
+700 & is the time really ripe for a warmed-over james bond adventure , with a village idiot as the 007 clone ? & 0 & \cbox\\
+338 & it 's of the quality of a lesser harrison ford movie - six days , seven nights , maybe , or that dreadful sabrina remake . & 0 & \cbox\\
+483 & even if you do n't think ( kissinger 's ) any more guilty of criminal activity than most contemporary statesmen , he 'd sure make a courtroom trial great fun to watch . \textbf{[n't]} & 1 & \cbox\\
+573 & lovely and poignant . & 0 & \cbox\\
+103 & a gripping movie , played with performances that are all understated and touching . & 0 & \cbox\\
+362 & as a first-time director , paxton has tapped something in himself as an actor that provides frailty with its dark soul . & 0 & \cbox\\
+444 & the last 20 minutes are somewhat redeeming , but most of the movie is the same teenage american road-trip drek we 've seen before - only this time you have to read the fart jokes & 0 & \cbox\\
+323 & a painfully funny ode to bad behavior . & 0 & \cbox\\
+625 & for the most part stevens glides through on some solid performances and witty dialogue . & 0 & \cbox\\
+655 & birthday girl is an amusing joy ride , with some surprisingly violent moments . & 0 & \cbox\\
+209 & this is not the undisputed worst boxing movie ever , but it 's certainly not a champion - the big loser is the audience . \textbf{[not not]} & 1 & \cbox\\
+565 & there are some wonderfully fresh moments that smooth the moral stiffness with human kindness and hopefulness . & 0 & \cbox\\
+453 & ( t ) his beguiling belgian fable , very much its own droll and delicate little film , has some touching things to say about what is important in life and why . & 0 & \cbox\\
+533 & '' mostly martha '' is a bright , light modern day family parable that wears its heart on its sleeve for all to see . & 0 & \cbox\\
+266 & a coda in every sense , the pinochet case splits time between a minute-by-minute account of the british court 's extradition chess game and the regime 's talking-head survivors . & 0 & \cbox\\
+63 & on this tricky topic , tadpole is very much a step in the right direction , with its blend of frankness , civility and compassion . & 0 & \cbox\\
+824 & late marriage 's stiffness is unlikely to demonstrate the emotional clout to sweep u.s. viewers off their feet .\newline {\footnotesize\color{gray}Claude : explicit cue: no; morphological/implicit negation ("unlikely"), outside the cue list} & 0 & \cbox\\
+561 & another one of those estrogen overdose movies like '' divine secrets of the ya ya sisterhood , '' except that the writing , acting and character development are a lot better . & 0 & \cbox\\
+14 & even horror fans will most likely not find what they 're seeking with trouble every day ; the movie lacks both thrills and humor . \textbf{[not]} & 1 & \cbox\\
+95 & this riveting world war ii moral suspense story deals with the shadow side of american culture : racial prejudice in its ugly and diverse forms . & 0 & \cbox\\
+736 & american chai encourages rueful laughter at stereotypes only an indian-american would recognize . & 0 & \cbox\\
+860 & stephen rea , aidan quinn , and alan bates play desmond 's legal eagles , and when joined by brosnan , the sight of this grandiloquent quartet lolling in pretty irish settings is a pleasant enough thing , ' tis . & 0 & \cbox\\
+408 & there are simply too many ideas floating around -- part farce , part sliding doors , part pop video -- and yet failing to exploit them .\newline {\footnotesize\color{gray}Claude : explicit cue: no; implicit negation ("failing to"), outside the cue list} & 0 & \cbox\\
+727 & velocity represents everything wrong with '' independent film '' as a commodified , sold-out concept on the american filmmaking scene . & 0 & \cbox\\
+844 & given how heavy-handed and portent-heavy it is , this could be the worst thing soderbergh has ever done . & 0 & \cbox\\
+\bottomrule\end{longtable}\section*{C. Parser des réponses (30 réponses par modèle)}
+Une réponse vaut 1 si elle contient seulement « positive », 0 si seulement « negative », sinon elle est invalide. Les 60 réponses tirées au hasard sont toutes un seul mot :
+\begin{center}\begin{tabular}{lccc}\toprule Modèle & « positive » $\to$ 1 & « negative » $\to$ 0 & autre\\ \midrule
+Qwen & 9 & 21 & 0\\
+SmolLM2 & 4 & 26 & 0\\
+\bottomrule\end{tabular}\end{center}
+Sur les 796 réponses au total, il n'y a aucune réponse invalide. Pour vérifier toi-même : ouvre \texttt{results/raw/*.jsonl} et regarde le champ \texttt{raw\_answer} de quelques lignes. \quad D'accord ? \cbox
+\section*{D. Stabilité}
+50 phrases tirées au hasard ont été relancées une 2\textsuperscript{e} fois à température 0. Résultat : 50/50 réponses identiques pour chaque modèle (fichiers \texttt{results/raw/rerun\_*.jsonl}, script \texttt{src/stability.py}). \quad D'accord ? \cbox
+\section*{E. Chiffres du rapport}
+Chaque chiffre a été calculé par le code. Coche si tu retrouves la même valeur dans le fichier indiqué.
+\begin{longtable}{p{6.3cm} p{5.2cm} p{4.2cm} c}\toprule Chiffre & Valeur & Où le vérifier & OK ?\\ \midrule \endhead
+Phrases SST-2 validation / avec négation & 872 / 199 & \texttt{\footnotesize src/make\_checks.py} & \cbox\\
+Paires appariées / longueur exacte & 199 / 188 & \texttt{\footnotesize README, rapport §3} & \cbox\\
+Qwen : accuracy avec / sans négation & 91.5\% / 95.0\% & \texttt{\footnotesize results/summary\_Qwen*.json} & \cbox\\
+SmolLM2 : accuracy avec / sans négation & 81.4\% / 83.9\% & \texttt{\footnotesize results/summary\_Smol*.json} & \cbox\\
+Écart [IC 95\%], Qwen & 3.5 [$-$1.5 ; 8.5] & \texttt{\footnotesize summary\_Qwen*.json} & \cbox\\
+Écart [IC 95\%], SmolLM2 & 2.5 [$-$3.5 ; 8.5] & \texttt{\footnotesize summary\_Smol*.json} & \cbox\\
+p-value permutation / McNemar exact & 0.23 et 0.51 (les deux tests) & \texttt{\footnotesize rapport §4} & \cbox\\
+Sans les 11 paires à négation implicite & 3.2 (Qwen), 3.7 (SmolLM2), p = 0.31 & \texttt{\footnotesize results/robustness.json} & \cbox\\
+Puissance pour un vrai écart de 5 / 8 pts & 0.45 / 0.88 & \texttt{\footnotesize src/power.py} & \cbox\\
+SmolLM2 répond « negative » & 319 fois sur 398 (gold : 252) & \texttt{\footnotesize rapport §5} & \cbox\\
+Longueur moyenne avec / sans négation & 22.5 / 18.7 tokens & \texttt{\footnotesize rapport §1} & \cbox\\
+Part de phrases positives avec / sans négation & 37\% / 55\% & \texttt{\footnotesize rapport §1} & \cbox\\
+\bottomrule\end{longtable}\section*{F. Erreurs trouvées dans le code et références}
+Les 4 erreurs décrites au §4 du rapport. Lis chaque correction et confirme qu'elle te paraît juste.
+\begin{longtable}{p{7.5cm} p{7.8cm} c}\toprule Erreur & Correction et vérification & OK ?\\ \midrule \endhead
+Les 50 phrases du test de stabilité étaient tirées parmi les 872, alors que seules les 398 phrases des paires avaient tourné. & Retirées parmi les 398 ; le script redonne la même liste ; relance 50/50 identiques. & \cbox\\
+Le résumé donnait une accuracy « non appariée » identique à l'appariée (les autres phrases n'avaient jamais tourné). & Champ supprimé. & \cbox\\
+Relancer l'analyse écrasait les fichiers d'annotation. & Le script n'écrase plus un fichier existant ; annotations vérifiées après relance. & \cbox\\
+Le modèle en float32 manquait de mémoire. & Passage en bfloat16, signalé comme écart au plan. & \cbox\\
+\bottomrule\end{longtable}
+\textbf{Références} : ouvre chaque lien et vérifie que le papier existe et dit bien ce qu'on lui fait dire dans le rapport.
+\begin{longtable}{p{10.5cm} p{4.8cm} c}\toprule Papier & Ce qu'on lui attribue & OK ?\\ \midrule \endhead
+Wang et al., \href{https://arxiv.org/abs/2304.04339}{arXiv:2304.04339} (avril 2023) & sous-ensemble négation de SST-2, ChatGPT plus robuste que BERT & \cbox\\
+Truong et al., \href{https://arxiv.org/abs/2306.08189}{arXiv:2306.08189} (*SEM 2023) & LLM peu sensibles à la négation & \cbox\\
+García-Ferrero et al., \href{https://arxiv.org/abs/2310.15941}{arXiv:2310.15941} (EMNLP 2023) & benchmark négation, indices superficiels & \cbox\\
+Ravichander et al., \href{https://arxiv.org/abs/2211.00295}{arXiv:2211.00295} (EMNLP 2022) & CondaQA, jeu de données sur la négation & \cbox\\
+Qwen Team, \href{https://arxiv.org/abs/2412.15115}{arXiv:2412.15115} (déc. 2024) & rapport technique Qwen2.5 & \cbox\\
+Ben Allal et al., \href{https://arxiv.org/abs/2502.02737}{arXiv:2502.02737} (fév. 2025) & papier SmolLM2 & \cbox\\
+Socher et al., EMNLP 2013 & SST & \cbox\\
+\bottomrule\end{longtable}
+
+\section*{Après}
+Envoie-moi tes lettres de la partie A (par exemple « 1 M, 2 A, 3 M… ») et les « non » des autres parties. Je calcule l'accord, je mets à jour le rapport et l'AI-use statement pour dire que la vérification a été faite par toi.
+
+\newpage
+\section*{Annexe : avis de Claude sur la partie A (à lire après)}
+\begin{longtable}{>{\raggedleft}p{0.5cm} c p{13.3cm}}\toprule \# & Claude & Justification\\ \midrule \endhead
+1 & M & positive (asks disturbing questions)\\
+2 & M & positive ("frighteningly capable debut")\\
+3 & M & clearly negative complaint\\
+4 & M & positive overall, small reservation on the script\\
+5 & M & praise of a horror film\\
+6 & A & faint praise ("fitfully amusing", "if nothing else")\\
+7 & M & positive (popular destination)\\
+8 & M & positive (power of this movie)\\
+9 & M & positive ("intense, twist-and-turn thriller")\\
+10 & M & explicitly positive ("brilliant")\\
+11 & M & positive ("touching despite some doldrums")\\
+12 & M & clearly positive\\
+13 & M & positive ("refreshingly serious")\\
+14 & A & "root for them" but "closer to pity"\\
+15 & M & positive ("lots of fun")\\
+16 & A & praise of the adaptation plus a joke on the length\\
+17 & A & "watchable" but "not quite memorable": mild, gold negative defensible\\
+18 & M & positive (haunts you, you admire it)\\
+19 & Q & reads negative ("has little else to offer"); gold positive looks wrong\\
+20 & M & positive: achieves as great an impact\\
+21 & M & strong praise ("operatic grandeur")\\
+22 & A & comparison with a mild reservation\\
+23 & M & positive (asks disturbing questions); "not far beneath the surface" is not an opinion negation\\
+24 & A & backhanded compliment\\
+25 & M & positive ("devilishly witty", "great laughs")\\
+26 & M & positive (resonance)\\
+27 & M & positive ("very original artist")\\
+28 & M & positive (moved to tears)\\
+29 & M & positive (a full world, not a pat resolution)\\
+30 & M & clearly negative: worse than expected\\
+\bottomrule\end{longtable}\end{document}
