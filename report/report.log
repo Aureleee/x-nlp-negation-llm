@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.24)  31 DEC 2026 19:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.24)  31 DEC 2026 19:30
 entering extended mode
 **report.tex
 (./report.tex
@@ -521,7 +521,7 @@ File: fig2_error_categories.png Graphic file (type png)
 Package pdftex.def Info: fig2_error_categories.png  used on input line 79.
 (pdftex.def)             Requested size: 237.01411pt x 141.0803pt.
 [2{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc} <./fig1_accuracy.png> <./fig
-2_error_categories.png>] [3] [4] (./report.aux)
+2_error_categories.png>] [3] (./report.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -530,13 +530,13 @@ Package rerunfilecheck Info: File `report.out' has not changed.
 (rerunfilecheck)             Checksum: 789DB121A31114B68989610B8AF6D9AE;845.
  ) 
 Here is how much of TeX's memory you used:
- 13863 strings out of 476003
- 222995 string characters out of 5790135
+ 13858 strings out of 476003
+ 222949 string characters out of 5790135
  1941975 words of memory out of 5000000
  35517 multiletter control sequences out of 15000+600000
- 623939 words of font info for 155 fonts, out of 8000000 for 9000
+ 623773 words of font info for 153 fonts, out of 8000000 for 9000
  87 hyphenation exceptions out of 8191
- 75i,9n,79p,1003b,615s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,9n,79p,1003b,577s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
 pe1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx9.pfb></us
 r/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/pu
@@ -548,10 +548,10 @@ fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb
 e1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy7.pfb></usr
 /share/texmf/fonts/type1/public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/publ
 ic/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt9.pfb>
-Output written on report.pdf (4 pages, 422592 bytes).
+Output written on report.pdf (3 pages, 421832 bytes).
 PDF statistics:
- 181 PDF objects out of 1000 (max. 8388607)
- 132 compressed objects within 2 object streams
- 23 named destinations out of 1000 (max. 500000)
+ 177 PDF objects out of 1000 (max. 8388607)
+ 129 compressed objects within 2 object streams
+ 22 named destinations out of 1000 (max. 500000)
  37939 words of extra memory for PDF output out of 42996 (max. 10000000)
 

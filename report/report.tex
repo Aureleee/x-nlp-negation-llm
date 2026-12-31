@@ -100,14 +100,12 @@ For SmolLM2, clear errors are similar on both sides (26 vs 24). Its errors are a
 All three members (Iman Bensalami, Aurèle Habbard and Dimitri Abitbol) contributed equally to the project: the choice of the research question and the hypothesis, the reading of the related work, the design of the experiments, the verification of the results and the writing of the report.
 
 \section*{AI-use statement}
-We used Claude (Anthropic, model Claude Opus 5.5, in the Claude app with code execution) between 28 and 31 December 2026.
-It was used mainly for the code, to save implementation time: it wrote the negation filter, the matching, the inference script for Qwen2.5-1.5B-Instruct and SmolLM2-1.7B-Instruct, the parser, the statistics, the figures and the unit tests, and it ran the experiments on CPU.
-It also made a first labeling pass of the manual checks (negation filter sample, parser sample and the 96 errors), drafted large parts of this report and of the slides, and helped us put our results in perspective with the literature.
-This let the group concentrate on the research side: choosing the question and the hypothesis, reading the cited papers and understanding the method and the results.
-We kept the code and the analysis only after the checks of Section~4: unit tests with hand-computed answers, p-values recomputed with an independent test, raw answers re-read, a rerun for stability, and every reference opened and read by a group member.
-These checks revealed the four errors listed in Section~4 (wrong sample for the stability check, misleading summary field, annotation files overwritten, out-of-memory run), which were corrected and rechecked.
-The main remaining uncertainty is the error categories, which come from a single labeling pass made with the AI and not from two independent human annotators.
-The group designed the study, checked the outputs and takes responsibility for the submitted work.
+We used Claude (Anthropic, Claude Opus 5.5) between 28 and 31 December 2026, mainly as a coding assistant.
+It implemented most of the pipeline (negation filter, matching, inference, parser, statistics, figures, unit tests) and helped with the writing.
+This saved implementation time, so the group could spend it on the research: reading the related work, choosing the question, the hypothesis and the matched design, and analysing the results.
+We reviewed the code and kept it only after the checks of Section~4 (hand-computed unit tests, independent recomputation of the p-values, re-reading of raw answers, stability rerun, every reference read by a group member). These checks found the four errors listed there, which we corrected and rechecked.
+The main remaining limitation is that the error categories come from a first labeling pass made with the AI, not from two independent human annotators.
+The group takes responsibility for all submitted content.
 
 \begingroup\small
 \begin{thebibliography}{9}\setlength{\itemsep}{0pt}

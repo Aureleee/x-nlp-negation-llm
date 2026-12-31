@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1798741778.7322 "report.tex" "report.pdf" "report" 1798741779.33407 0
+["pdflatex"] 1798741845.0856 "report.tex" "report.pdf" "report" 1798741845.65672 0
   "/etc/texmf/tex/latex/sandbox/graphics.cfg" 1797688651 976 b9c872088b0e8d55cdc2b8771cca88d5 ""
   "/etc/texmf/web2c/texmf.cnf" 1797688651 1229 7706eb4027717dda55cce69422de04e0 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1000.tfm" 1136768653 3584 adb004a0c8e7c46ee66cad73671f37b4 ""
@@ -132,9 +132,9 @@
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1797688651 6861028 1dc4e65addacc42d36c2003658946ebe ""
   "fig1_accuracy.png" 1798738323.64076 62187 25e7bcba34023ebe90e404015de07518 ""
   "fig2_error_categories.png" 1798738323.64083 74955 89ddb5eb7c5520190e246b62e215f110 ""
-  "report.aux" 1798741779.24559 1853 8ef3bfacba461518519278b584bf1f45 "pdflatex"
-  "report.out" 1798741779.24559 845 789db121a31114b68989610b8af6d9ae "pdflatex"
-  "report.tex" 1798741778.60627 14389 bd3b0e871e0fdf582469fa1d14700711 ""
+  "report.aux" 1798741845.57359 1853 7c8161ffd215262b6d9976508ae5f1d7 "pdflatex"
+  "report.out" 1798741845.57359 845 789db121a31114b68989610b8af6d9ae "pdflatex"
+  "report.tex" 1798741844.36497 13830 9c8993c325ca77eaf1e78a8d777c99bc ""
   (generated)
   "report.aux"
   "report.log"
