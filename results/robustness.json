@@ -1,0 +1,48 @@
+{
+  "HuggingFaceTB__SmolLM2-1.7B-Instruct": {
+    "pairs_without_implicit": 188,
+    "acc_negated": 0.8031914893617021,
+    "acc_non_negated": 0.8404255319148937,
+    "gap_points": 3.723404255319149,
+    "ci95_points": [
+      -2.127659574468085,
+      9.574468085106384
+    ],
+    "p_value": 0.30556944305569445,
+    "error_categories": {
+      "negated": {
+        "model error": 26,
+        "ambiguous": 7,
+        "questionable gold": 4
+      },
+      "non_negated": {
+        "model error": 24,
+        "ambiguous": 7,
+        "questionable gold": 1
+      }
+    }
+  },
+  "Qwen__Qwen2.5-1.5B-Instruct": {
+    "pairs_without_implicit": 188,
+    "acc_negated": 0.9148936170212766,
+    "acc_non_negated": 0.9468085106382979,
+    "gap_points": 3.1914893617021276,
+    "ci95_points": [
+      -1.5957446808510638,
+      8.51063829787234
+    ],
+    "p_value": 0.31196880311968805,
+    "error_categories": {
+      "negated": {
+        "model error": 10,
+        "ambiguous": 5,
+        "questionable gold": 2
+      },
+      "non_negated": {
+        "ambiguous": 5,
+        "model error": 3,
+        "questionable gold": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+id,sentence,gold,raw_answer,category (model error / questionable gold / ambiguous),annotator,notes
+13,"we root for ( clara and paul ) , even like them , though perhaps it 's an emotion closer to pity .",1,negative,ambiguous,Claude (single annotator),"""root for them"" but ""closer to pity"""
+85,the movie achieves as great an impact by keeping these thoughts hidden as ... ( quills ) did by showing them .,1,negative,model error,Claude (single annotator),positive: achieves as great an impact
+282,"while there 's something intrinsically funny about sir anthony hopkins saying ` get in the car , bitch , ' this jerry bruckheimer production has little else to offer",1,negative,questionable gold,Claude (single annotator),"reads negative (""has little else to offer""); gold positive looks wrong"
+95,this riveting world war ii moral suspense story deals with the shadow side of american culture : racial prejudice in its ugly and diverse forms .,0,positive,questionable gold,Claude (single annotator),"reads positive (""riveting""); gold negative looks wrong"
+183,"the lower your expectations , the more you 'll enjoy it .",0,positive,ambiguous,Claude (single annotator),backhanded: enjoyable only with low expectations
+143,a solid film ... but more conscientious than it is truly stirring .,1,negative,ambiguous,Claude (single annotator),mixed: solid but not stirring
+448,"something akin to a japanese alice through the looking glass , except that it seems to take itself far more seriously .",1,negative,ambiguous,Claude (single annotator),comparison with a mild reservation
+520,so refreshingly incisive is grant that for the first time he 'll probably appeal more to guys than to their girlfriends who drag them to this movie for the hugh factor .,1,negative,model error,Claude (single annotator),"positive: ""refreshingly incisive"""
+509,a movie that successfully crushes a best selling novel into a timeframe that mandates that you avoid the godzilla sized soda .,1,negative,ambiguous,Claude (single annotator),praise of the adaptation plus a joke on the length
+580,"it takes a certain kind of horror movie to qualify as ` worse than expected , ' but ghost ship somehow manages to do exactly that .",0,positive,model error,Claude (single annotator),clearly negative: worse than expected

@@ -30,30 +30,34 @@ python -m src.analyze --model Qwen/Qwen2.5-1.5B-Instruct
 # stability check: rerun 50 sentences and compare
 python -m src.run_llm --model Qwen/Qwen2.5-1.5B-Instruct --ids-file verification/stability_ids.json --out results/raw/rerun_Qwen__Qwen2.5-1.5B-Instruct.jsonl
 python -m src.stability --model Qwen/Qwen2.5-1.5B-Instruct
+python -m src.robustness && python -m src.power && python -m src.figures
 ```
 
 Runs on CPU (about 3 to 4 s per sentence for a 1.5B model, bfloat16), much faster on a GPU or Apple MPS. `run_llm` is resumable: sentences already in the output file are skipped. Without `--ids-file` it runs all 872 sentences.
 
-## First results (Qwen/Qwen2.5-1.5B-Instruct, 28/12/2026, CPU, bfloat16)
+## Results (31/12/2026, CPU, bfloat16, 199 matched pairs)
 
-| | accuracy |
-|---|---|
-| 199 negated sentences | 91.5% (17 errors) |
-| 199 matched non-negated sentences | 95.0% (10 errors) |
-| gap | 3.5 points, 95% CI [-1.5, 8.5] |
-| paired permutation test | p = 0.23 (exact McNemar test on the 25 discordant pairs: p = 0.23) |
+| Model | acc. negated | acc. matched non-negated | gap [95% CI] | p (permutation / exact McNemar) |
+|---|---|---|---|---|
+| Qwen/Qwen2.5-1.5B-Instruct | 91.5% (17 errors) | 95.0% (10 errors) | 3.5 pts [-1.5, 8.5] | 0.23 / 0.23 |
+| HuggingFaceTB/SmolLM2-1.7B-Instruct | 81.4% (37 errors) | 83.9% (32 errors) | 2.5 pts [-3.5, 8.5] | 0.51 / 0.51 |
 
-0 invalid answers out of 398. Stability: 50/50 identical answers on a second run.
-The gap goes in the expected direction but is below 5 points and not significant: H1 is not supported for this model with 199 pairs.
+* **H1 is not supported**: the gap goes in the expected direction for both models but is below 5 points and not significant.
+* **Low power**: with 199 pairs the exact McNemar test has a power of 0.45 for a true 5-point gap (`src/power.py`).
+* **Implicit negation** ("rarely", "failing", "unlikely"): dropping the 11 pairs whose non-negated partner contains one gives 3.2 pts (Qwen) and 3.7 pts (SmolLM2), p = 0.31 for both (`src/robustness.py`).
+* **Manual error analysis** (all 96 errors read): clear model errors are 10 vs 3 for Qwen (negated vs matched), 26 vs 24 for SmolLM2, which answers "negative" 319 times out of 398 (general negative bias). 9 errors come from doubtful gold labels.
+* 0 invalid answers out of 796, parser 30/30 per model, stability 50/50 per model, negation filter precision 10/10 on 60 sentences (3 implicit negations missed).
+
+Report: `report/report.pdf`. Slides: `slides/`.
 
 ## Verification plan (manual checks)
 
 | Check | File to fill | Who |
 |---|---|---|
-| Negation filter on 60 random sentences (missed negations, false positives) | `verification/negation_filter_check.csv` | |
-| Parser on 30 random raw answers | `verification/parser_check_<model>.csv` | |
-| Every error on the negated side read by hand: model error / questionable gold label / ambiguous sentence. 30 labeled by two people independently, agreement reported | `verification/errors_negated_<model>.csv` | |
-| Stability: 50 sentences run twice at temperature 0 | `src/stability.py` | |
+| Negation filter on 60 random sentences (missed negations, false positives) | `verification/negation_filter_check.csv` | done |
+| Parser on 30 random raw answers | `verification/parser_check_<model>.csv` | done |
+| Every error on the negated side read by hand: model error / questionable gold label / ambiguous sentence. 30 labeled by two people independently, agreement reported | `verification/errors_negated_<model>.csv`, `verification/errors_non_negated_<model>.csv` | done, single annotator (second blind annotation still to do) |
+| Stability: 50 sentences run twice at temperature 0 | `src/stability.py` | done |
 | References opened and read, AI-generated code tested on hand-made cases (`tests/`) | report | |
 
 ## Repository layout

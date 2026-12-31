@@ -1,6 +1,6 @@
 """Results for one model: accuracies, paired test, CI, figure, and the files for manual checks.
 Usage: python -m src.analyze --model Qwen/Qwen2.5-1.5B-Instruct"""
-import argparse, json, csv, random
+import argparse, json, csv, random, os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -31,12 +31,10 @@ def main():
     lo, hi = bootstrap_ci(c_neg, c_pos)
     n_invalid = sum(v is None for v in pred.values())
 
-    all_neg = [correct[r["id"]] for r in rows if r["negated"] and r["id"] in correct]
-    all_pos = [correct[r["id"]] for r in rows if not r["negated"] and r["id"] in correct]
     summary = {"model": args.model, "n_answers": len(pred), "n_invalid": n_invalid,
                "n_pairs": len(pairs), "acc_negated": accuracy(c_neg), "acc_matched_non_negated": accuracy(c_pos),
                "gap_points": 100 * diff, "ci95_points": [100 * lo, 100 * hi], "p_value": pval,
-               "acc_all_negated_unmatched": accuracy(all_neg), "acc_all_non_negated_unmatched": accuracy(all_pos)}
+               }
     json.dump(summary, open(f"results/summary_{name}.json", "w"), indent=2)
     print(json.dumps(summary, indent=2))
 
@@ -51,15 +49,24 @@ def main():
 
     # Files for the manual verification steps
     by_id = {r["id"]: r for r in rows}
-    with open(f"verification/errors_negated_{name}.csv", "w", newline="") as f:
+    if not os.path.exists(f"verification/errors_negated_{name}.csv"):
+     with open(f"verification/errors_negated_{name}.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["id", "sentence", "gold", "raw_answer", "category (model error / questionable gold / ambiguous)", "annotator", "notes"])
         for n, _ in pairs:
             if not correct[n["id"]]:
                 w.writerow([n["id"], n["sentence"], n["label"], raw[n["id"]]["raw_answer"], "", "", ""])
+    if not os.path.exists(f"verification/errors_non_negated_{name}.csv"):
+     with open(f"verification/errors_non_negated_{name}.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["id", "sentence", "gold", "raw_answer", "category (model error / questionable gold / ambiguous)", "annotator", "notes"])
+        for _, p in pairs:
+            if not correct[p["id"]]:
+                w.writerow([p["id"], p["sentence"], p["label"], raw[p["id"]]["raw_answer"], "", "", ""])
     random.seed(0)
     sample = random.sample(sorted(raw), min(30, len(raw)))
-    with open(f"verification/parser_check_{name}.csv", "w", newline="") as f:
+    if not os.path.exists(f"verification/parser_check_{name}.csv"):
+     with open(f"verification/parser_check_{name}.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["id", "raw_answer", "parsed (1=pos, 0=neg, empty=invalid)", "human label of the answer", "agree?"])
         for i in sample:

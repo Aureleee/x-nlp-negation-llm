@@ -1,0 +1,14 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "n_answers": 398,
+  "n_invalid": 0,
+  "n_pairs": 199,
+  "acc_negated": 0.8140703517587939,
+  "acc_matched_non_negated": 0.8391959798994975,
+  "gap_points": 2.512562814070352,
+  "ci95_points": [
+    -3.5175879396984926,
+    8.542713567839195
+  ],
+  "p_value": 0.5070492950704929
+}
