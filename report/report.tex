@@ -2,109 +2,111 @@
 \usepackage[a4paper,margin=2cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,microtype,graphicx,booktabs,amsmath,hyperref,enumitem}
+\usepackage{lmodern,microtype,graphicx,booktabs,amsmath,hyperref,enumitem,xcolor}
 \usepackage[font=small,labelfont=bf]{caption}
 \hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
 \setlist{itemsep=1pt,topsep=2pt}
 \setlength{\parskip}{3pt}
-\title{\vspace{-1.2cm}\textbf{Does negation hurt zero-shot LLM sentiment classification?}\\[2pt]
-\large A matched study on SST-2 with two small instruction-tuned models}
+\title{\vspace{-1.2cm}\textbf{Does negation hurt small LLMs used zero-shot?}\\[2pt]
+\large Sentiment on natural sentences versus reasoning on minimal pairs}
 \author{Group 24: Iman Bensalami, Dimitri Abitbol, Aurèle Habbard\\
 \small MDC\_53607\_EP, NLP and Large Language Models, M2DS IP Paris\\
-\small Code and data: \url{https://github.com/Aureleee/x-nlp-negation-llm} (training version)}
+\small Code and data: \url{https://github.com/Aureleee/x-nlp-negation-llm}}
 \date{\vspace{-0.6cm}}
 \begin{document}
 \maketitle
 
 \section{Research question and motivation}
-Negation flips the meaning of a sentence with a single short token (\emph{not}, \emph{never}, \emph{n't}).
-Several studies report that language models handle it poorly: they are often insensitive to the presence of negation \cite{truong2023} and rely on superficial cues \cite{garcia2023}.
-Wang et al.~\cite{wang2023} built a negation subset of SST-2 with a word list and found ChatGPT more robust than a fine-tuned BERT on it, but compared accuracies across different sets of sentences.
-A raw comparison of this kind mixes the effect of negation with other differences: in SST-2 validation, negated sentences are longer (22.5 vs 18.7 tokens on average) and less often positive (37\% vs 55\%).
+Negation changes the meaning of a sentence with one short token (\emph{not}, \emph{never}, \emph{n't}).
+Language models are reported to handle it poorly: they are often insensitive to it \cite{truong2023} and rely on surface cues \cite{garcia2023}.
+Wang et al.~\cite{wang2023} built a negation subset of SST-2 and found ChatGPT fairly robust on sentiment, while ScoNe \cite{she2023} showed that models fail at inference when a negation reverses what follows from a sentence.
+These results suggest that ``negation'' covers two different things: the \emph{presence} of a negation word, and a negation whose \emph{scope changes the answer}.
+\textbf{Question.} Does negation lower the zero-shot accuracy of small instruction-tuned LLMs, and does the answer depend on whether the negation changes what must be inferred?
+We answer with two complementary experiments: sentiment classification of natural movie-review sentences (Exp.~1), and yes/no inference on minimal pairs that differ only by a negation (Exp.~2).
 
-\textbf{Question.} When a small instruction-tuned LLM classifies sentiment zero-shot, does it make more errors on sentences that contain an explicit negation than on comparable sentences without negation?
-
-\section{Hypothesis}
-\textbf{H1}: accuracy is at least 5 points lower on negated sentences than on non-negated sentences \emph{matched for label and length}, with a two-sided test significant at 5\%.
-\textbf{H0}: no difference once label and length are controlled.
-The hypothesis is tested on matched pairs, so that each negated sentence is compared with a sentence of the same gold label and (almost) the same length.
+\section{Hypotheses}
+\textbf{H1 (Exp.~1).} On SST-2, accuracy is at least 5 points lower on negated sentences than on non-negated sentences matched for label and length.
+\textbf{H2 (Exp.~2).} On ScoNe, accuracy is at least 5 points lower when a negation changes the answer (version C) than on the same items without negation (version A).
+Both are two-sided tests at 5\%. The decision rule was fixed before looking at the model outputs; a non-significant result is not read as evidence of no effect.
+A third version (B: a negation that does \emph{not} change the answer) separates the presence of negation from its scope; it is exploratory.
 
 \section{Methods and research process}
-\textbf{Data.} SST-2 (Stanford Sentiment Treebank, binary) validation split \cite{socher2013}: 872 single-sentence movie reviews with gold labels (the test split is unlabeled).
-\textbf{Negation filter.} A sentence is \emph{negated} if it contains one of 12 explicit cues as a whole token: \emph{not, no, never, n't, nothing, nobody, none, nor, neither, nowhere, without, cannot}. SST-2 is pre-tokenized (\emph{does n't}), so whole-token matching is exact. 199 sentences are negated (73 positive, 126 negative).
-\textbf{Matching.} Each negated sentence is paired, without replacement, with the non-negated sentence of the same label and closest length; ties are broken by the smallest id so that the result is deterministic. All 199 sentences find a partner; 188 pairs have exactly the same length and the others differ by at most 2 tokens (mean length 22.5 tokens on both sides).
-\textbf{Models and prompt.} Qwen2.5-1.5B-Instruct \cite{qwen2024} and SmolLM2-1.7B-Instruct \cite{smollm2}, run locally with Hugging Face \texttt{transformers} on CPU in bfloat16. Each sentence is sent alone through the model's chat template with the prompt \emph{``Classify the sentiment of this movie review sentence as positive or negative. Answer with exactly one word: positive or negative.''} followed by the sentence. Decoding is greedy (temperature 0, at most 5 new tokens). Every raw answer is stored with the model id, date and prompt before any processing.
-\textbf{Parser.} An answer is valid only if it contains exactly one of the words \emph{positive} or \emph{negative}. Any other answer is invalid and counted as wrong, never guessed.
-\textbf{Statistics.} For pair $i$ let $c_i^{\mathrm{neg}}, c_i^{\mathrm{non}} \in \{0,1\}$ be the correctness of the two sentences. The quantity of interest is the accuracy gap
-\[
-\Delta = \frac{1}{n}\sum_{i=1}^{n}\left(c_i^{\mathrm{non}} - c_i^{\mathrm{neg}}\right), \qquad n = 199 .
-\]
-We use a two-sided paired permutation test (random sign flips of the differences, 10{,}000 draws), a 95\% percentile bootstrap interval over pairs, and, as an independent check, the exact McNemar test on the discordant pairs \cite{mcnemar1947}.
+\textbf{Common protocol.} All LLMs are used zero-shot with their chat template and greedy decoding (no sampling). Every raw answer is stored with the model id, date and prompt before any processing. A strict parser keeps an answer only if it contains exactly one of the two expected words; anything else is invalid and counted as wrong, never guessed.
+
+\textbf{Exp.~1: sentiment on SST-2.} SST-2 validation split \cite{socher2013} (872 labeled movie-review sentences). A sentence is \emph{negated} if it contains one of 12 explicit cues as a whole token (\emph{not, no, never, n't, nothing, nobody, none, nor, neither, nowhere, without, cannot}): 199 sentences. A raw comparison would be biased, because negated sentences are longer (22.5 vs 18.7 tokens) and less often positive (37\% vs 55\%). Each negated sentence is therefore paired, without replacement, with the non-negated sentence of the same label and closest length (188 pairs of identical length, the others within 2 tokens).
+Models: Qwen2.5-1.5B-Instruct \cite{qwen2024} and SmolLM2-1.7B-Instruct \cite{smollm2}, on CPU in bfloat16, prompt \emph{``Classify the sentiment of this movie review sentence as positive or negative. Answer with exactly one word: positive or negative.''}, at most 5 new tokens.
+Statistics: for pair $i$, with $c_i \in \{0,1\}$ the correctness of each sentence, $\Delta = \frac{1}{n}\sum_i (c_i^{\mathrm{non}} - c_i^{\mathrm{neg}})$ with $n=199$; paired sign-flip permutation test (10{,}000 draws), bootstrap 95\% interval over pairs, exact McNemar test \cite{mcnemar1947} as an independent check.
+
+\textbf{Exp.~2: inference on ScoNe.} ScoNe-NLI \cite{she2023} gives each premise/hypothesis pair in versions that differ only by a negation. We use three of them: \textbf{A} no negation (\emph{a man owns a dog} $\Rightarrow$ \emph{a man owns a mammal}: yes), \textbf{B} a negation outside the scope of the tested word (\emph{\dots, not talking to anyone}: answer unchanged), and \textbf{C} a negation that reverses the inference (\emph{a man does not own a mammal} $\Rightarrow$ \emph{a man does not own a dog}: yes; the converse: no). Each pair also exists in the reverse direction with the opposite answer, so every version has 50\% ``yes''.
+We keep duos where A and C differ only by the negation, remove duplicates, cap each sentence template at 10 duos, and set aside 3 templates whose gold label is questionable (\emph{a woman likes omelettes} does not imply \emph{likes food}). This leaves 482 items per version from 34 templates.
+Models: Qwen2.5-1.5B-Instruct (float16) and Qwen2.5-7B-Instruct (4-bit) on a T4 GPU, with prompt P1 \emph{``Assume that \{p\}. Is it then definitely true that \{h\}? Answer yes or no.''} and a rephrased control prompt P2; RoBERTa-large-MNLI \cite{liu2019} (entailment = yes) serves as a non-LLM reference.
+Statistics: items from the same template are not independent, so the main test compares the A$-$C gaps \emph{per template} (exact sign-flip test, Holm correction for the two LLMs), with a bootstrap interval over templates. McNemar and a logistic regression controlling for length and label are reported as secondary checks.
 
 \section{Verification and corrections}
-We treated every automated output as a claim to check.
+We treated every automated output, including the code written with the AI assistant, as a claim to check.
 \begin{itemize}
-\item \textbf{Code tested on hand-made cases} (\texttt{tests/}): the filter (whole tokens only, \emph{nothingness} and \emph{knot} are not negations), the parser (``positive or negative'' and ``nonnegative'' are invalid), the matching (tie-breaking, no reuse, same label only) and the statistics (a case with an exact p-value of $2\cdot 2^{-4}=0.125$). All 5 tests pass.
-\item \textbf{p-values recomputed independently.} The exact McNemar test gives the same p-values as the permutation test (0.23 and 0.51), from separate code.
-\item \textbf{Parser.} 30 random raw answers per model were read: every answer is a single word, and the parser agrees with the reading in 30/30 cases. No answer out of 796 was invalid.
-\item \textbf{Stability.} 50 random paired sentences were run a second time: 50/50 identical answers for both models.
-\item \textbf{Negation filter.} On 60 random sentences, the 10 flagged sentences all contain a real negation (precision 10/10), and no explicit cue was missed. However 3 of the 50 unflagged sentences contain an \emph{implicit} negation (\emph{rarely}, \emph{failing to}, \emph{unlikely}). Since such sentences can end up on the ``non-negated'' side, we searched the 199 partners for 14 implicit negation words, found 11, and reran the analysis without these pairs (Table~\ref{tab:main}, last column).
-\item \textbf{Errors read one by one.} All 96 errors made on the 199 pairs (both models, both sides) were read and labeled as \emph{model error}, \emph{questionable gold label} or \emph{ambiguous sentence} (files in \texttt{verification/}). This first labeling pass was done with the AI assistant (see the AI-use statement).
+\item \textbf{Code on hand-made cases.} Exp.~1: filter (\emph{nothingness} is not a negation), parser (``positive or negative'' is invalid), matching (no reuse, same label) and statistics (an exact p-value of $0.125$); 5 tests pass. Exp.~2: sign-flip test, Holm correction and decision rule on cases with known answers, and the cleaning step on known duos.
+\item \textbf{Statistics recomputed independently.} Exp.~1: the exact McNemar test gives the same p-values as the permutation test (0.23, 0.51). Exp.~2: accuracies and p-values recomputed by a second method agree, and we recomputed all accuracies again from the raw predictions with a separately written parser, which agrees with the original one on all 6{,}504 LLM answers.
+\item \textbf{Raw answers and stability.} Exp.~1: 30 raw answers read per model, parser 30/30, 0 invalid answers out of 796. Both experiments: 50 items rerun per LLM, 50/50 identical answers for every model.
+\item \textbf{Data.} Exp.~1: on 60 random sentences, the negation filter has precision 10/10, but 3 sentences contain an \emph{implicit} negation (\emph{rarely}, \emph{failing to}); we found 11 such partners among the 199 and reran the analysis without them. Exp.~2: 12 randomly drawn C items were checked by hand; all gold labels are logically correct.
+\item \textbf{Errors read one by one.} The 96 errors of Exp.~1 were labeled as model error, questionable gold label or ambiguous sentence. This first pass was made with the AI assistant; a blind double annotation by group members is in progress.
 \end{itemize}
-\textbf{Errors found and corrected in our own pipeline.}
-(1) The 50 sentences of the stability check were first drawn from all 872 sentences, whereas inference was run only on the 398 paired sentences, so most of them had no first answer to compare with. We redrew them from the paired sentences and checked that the script reproduces the same list.
-(2) The first summary file reported an ``unmatched'' accuracy that was identical to the matched one, because the unpaired sentences had never been run. The field was misleading and was removed.
-(3) Rerunning the analysis script overwrote the manual annotation files with empty templates. The script now never overwrites an existing file; we checked that the annotations survive a rerun.
-(4) The first run of the model in float32 ran out of memory; switching to bfloat16 is a deviation from the plan, which may change a few answers compared with float16 on GPU.
+\textbf{Problems found and corrected.}
+(1) The Exp.~1 stability sample was first drawn from all 872 sentences instead of the 398 that were run; it was redrawn from the paired ones.
+(2) A summary field (``unmatched accuracy'') was identical to the matched one because unpaired sentences were never run; it was removed.
+(3) Rerunning the Exp.~1 analysis overwrote the manual annotation files; the script now never overwrites them.
+(4) Float32 inference ran out of memory on CPU; we switched to bfloat16.
+(5) In Exp.~2, the default generation settings of the Qwen models include a repetition penalty, which can penalize \emph{yes} and \emph{no} because they already appear in the prompt; it was disabled.
+(6) In Exp.~2, a simulation with no true effect showed that McNemar wrongly reports an effect in 17\% of cases because items of a template are correlated, against 3\% for the template-level test; the latter was therefore chosen as the main test.
 
 \section{Results and discussion}
 \begin{table}[h]
-\centering\small
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lccccc}
+\centering\small\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{llcccl}
 \toprule
-Model & Acc. negated & Acc. matched & Gap $\Delta$ [95\% CI] & $p$ (perm./McN.) & Without implicit (188)\\
+ & Model & Without negation & With negation & Gap [95\% CI] & $p$\\
 \midrule
-Qwen2.5-1.5B-Instruct & 91.5\% (17 err.) & 95.0\% (10 err.) & 3.5 [$-1.5$, 8.5] & 0.23 / 0.23 & 3.2, $p=0.31$\\
-SmolLM2-1.7B-Instruct & 81.4\% (37 err.) & 83.9\% (32 err.) & 2.5 [$-3.5$, 8.5] & 0.51 / 0.51 & 3.7, $p=0.31$\\
+Exp.~1 & Qwen2.5-1.5B-Instruct & 95.0 & 91.5 & 3.5 [$-1.5$, 8.5] & 0.23\\
+SST-2 & SmolLM2-1.7B-Instruct & 83.9 & 81.4 & 2.5 [$-3.5$, 8.5] & 0.51\\
+\midrule
+Exp.~2 & Qwen2.5-1.5B-Instruct & 81.3 (A) & 39.8 (C) & 41.5 [32.6, 50.4] & $<10^{-4}$\\
+ScoNe & Qwen2.5-7B-Instruct & 94.6 (A) & 50.4 (C) & 44.2 [40.7, 47.8] & $<10^{-4}$\\
+ & RoBERTa-large-MNLI & 94.6 (A) & 5.6 (C) & 89.0 [83.3, 93.8] & (reference)\\
 \bottomrule
 \end{tabular}
-\caption{Accuracy on the 199 matched pairs (gaps in points). No answer was invalid.}
+\caption{Accuracy (\%) and gap (points). Exp.~1: 199 matched pairs. Exp.~2: 482 items per version, prompt P1, Holm-corrected p-values.}
 \label{tab:main}
 \end{table}
-\vspace{-6pt}
+\vspace{-8pt}
 \begin{figure}[h]
-\centering
-\begin{minipage}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{fig1_accuracy.png}\end{minipage}\hfill
-\begin{minipage}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{fig2_error_categories.png}\end{minipage}
-\caption{Left: accuracy on matched pairs. Right: manual categories of all errors on the pairs.}
+\centering\includegraphics[width=0.92\linewidth]{fig_results.png}
+\vspace{-4pt}
+\caption{Accuracy in both experiments. The dashed line is chance level for Exp.~2 (50\% ``yes'' in every version).}
 \label{fig:res}
 \end{figure}
-\vspace{-6pt}
+\vspace{-8pt}
 
-\textbf{H1 is not supported.} For both models the gap goes in the expected direction (negated sentences are harder) but it is below 5 points and not significant; the confidence intervals include 0. Removing the 11 pairs with an implicit negation does not change this.
+\textbf{H1 is not supported, H2 is strongly supported.}
+On natural sentiment sentences, the negated side is only 2.5 to 3.5 points harder and the intervals include 0; removing the 11 pairs with an implicit negation gives 3.2 and 3.7 points ($p=0.31$).
+On ScoNe, both Qwen models lose more than 40 points when the negation reverses the inference. The gap is positive in 30 to 34 of the 34 templates, stays between 39.7 and 45.0 points when any single template is removed, and is almost unchanged with P2 (42.9 and 42.7 points) or with the questionable templates included.
 
-\textbf{The test has little power.} With 199 pairs and the discordance observed with Qwen (25 discordant pairs), a simulation of the exact McNemar test gives a power of 0.45 for a true gap of 5 points and 0.88 for 8 points (\texttt{src/power.py}). A 5-point effect could therefore easily be missed: the result is \emph{not} evidence that negation has no effect.
+\textbf{Presence versus scope.} Version B isolates the presence of a negation: the drop from A to B is 12.7 points for the 1.5B model and 8.9 points for the 7B model ($p \approx 0.01$ and $0.02$, exploratory, and B sentences are also longer), far smaller than the drop to C. The difficulty comes mainly from reasoning under the scope of the negation, not from the word itself. This also explains why Exp.~1 shows little effect: in a review, a negation rarely reverses the overall opinion, and the models can rely on other sentiment cues.
 
-\textbf{The manual reading tells a different story for each model} (Figure~\ref{fig:res}, right).
-For Qwen, once ambiguous sentences and doubtful labels are set aside, clear model errors are 10 on the negated side against 3 on the matched side. Several of them are sentences where a negation word does not negate the opinion, for example \emph{``no screen fantasy-adventure in recent memory has the showmanship of clones' last 45 minutes''} (praise, predicted negative) or \emph{``not far beneath the surface, this reconfigured tale asks disturbing questions''}. This is consistent with a model reacting to the negation token rather than to its scope.
-For SmolLM2, clear errors are similar on both sides (26 vs 24). Its errors are almost all positive sentences predicted negative: it answers \emph{negative} 319 times out of 398, while 252 gold labels are negative. Its weakness is a general bias towards the negative label, which hides any specific effect of negation.
+\textbf{How the models fail.} The errors are systematic, not random. On C, Qwen2.5-7B answers \emph{no} 95\% of the time: it is right on 96\% of the items whose answer is ``no'' but on only 5\% of those whose answer is ``yes''. For example, it denies that \emph{the man is not listening to music} implies \emph{he is not listening to Wagner}, as if it kept the rule of the positive case (a general word does not imply a specific one), which negation reverses. Its 50\% on C is therefore not half-understanding. RoBERTa-MNLI gives the same answer with and without negation in 95\% of cases, so it ignores the negation and scores 5.6\%. In Exp.~1, the manual reading points in the same direction for Qwen: 10 clear model errors on negated sentences against 3 on matched ones, several on sentences where the negation does not apply to the opinion (\emph{``no screen fantasy-adventure in recent memory has the showmanship of clones' last 45 minutes''}, praise predicted negative). SmolLM2 mostly shows a general bias towards \emph{negative} (319 of 398 answers, 252 gold).
 
-\textbf{Gold labels.} The reading also found 9 errors where the gold label itself looks doubtful (for example \emph{``nothing is sacred in this gut-buster''}, labeled negative although it praises a comedy) and 24 genuinely ambiguous sentences. Accuracy alone therefore slightly underestimates both models, on both sides.
+\textbf{Limitations.} (i) Small models only, and in Exp.~2 the 7B model is quantized to 4 bits, so the size comparison is not perfectly controlled. (ii) Exp.~1 has low power: 0.45 for a true 5-point gap with 199 pairs, so a small effect may have been missed. (iii) Exp.~2 uses synthetic sentences from 34 templates; the effect holds for these constructions, not for all texts. (iv) The error categories come from a single pass made with the AI assistant; human annotation and agreement are still to be completed. (v) Two prompts at most and one decoding setting.
 
-\textbf{Limitations.} (i) Only two small models, one prompt and one dataset of short movie reviews. (ii) 199 pairs give low power (above). (iii) The error categories come from a single labeling pass, done with the AI assistant, which knew which side each sentence belonged to; they may be biased and no inter-annotator agreement was computed. A blind double annotation by two group members is the next step. (iv) Matching controls label and length but not vocabulary or the scope of the negation. (v) CPU bfloat16 inference.
-
-\textbf{Conclusion.} On SST-2, after matching on label and length, negated sentences are 2.5 to 3.5 points harder for two small LLMs, but the difference is not significant with 199 pairs. The manual error analysis suggests a real negation effect for Qwen2.5-1.5B-Instruct (10 vs 3 clear errors) and a general negative bias for SmolLM2-1.7B-Instruct. A larger negated set (for example the CondaQA \cite{condaqa} or This-is-not-a-Dataset \cite{garcia2023} benchmarks) and a blind double annotation would be needed to conclude.
+\textbf{Conclusion.} Negation as such barely hurts small LLMs on an easy task with natural sentences (2.5 to 3.5 points, not significant), but a negation that reverses an inference makes them fail massively (more than 40 points, at or below chance), and they fail by applying the positive-case rule. Measuring ``negation'' without separating presence from scope can therefore lead to opposite conclusions.
 
 \section*{Contributions}
 All three members (Iman Bensalami, Aurèle Habbard and Dimitri Abitbol) contributed equally to the project: the choice of the research question and the hypothesis, the reading of the related work, the design of the experiments, the verification of the results and the writing of the report.
 
 \section*{AI-use statement}
-We used Claude (Anthropic, Claude Opus 5.5) between 28 and 31 December 2026, mainly as a coding assistant.
-It implemented most of the pipeline (negation filter, matching, inference, parser, statistics, figures, unit tests) and helped with the writing.
-This saved implementation time, so the group could spend it on the research: reading the related work, choosing the question, the hypothesis and the matched design, and analysing the results.
-We reviewed the code and kept it only after the checks of Section~4 (hand-computed unit tests, independent recomputation of the p-values, re-reading of raw answers, stability rerun, every reference read by a group member). These checks found the four errors listed there, which we corrected and rechecked.
-The main remaining limitation is that the error categories come from a first labeling pass made with the AI, not from two independent human annotators.
+We used Claude (Anthropic) mainly as a coding assistant: Claude Opus 5.5 between 28 and 31 December 2026 for Exp.~1, and \textcolor{red}{[model name and dates to confirm]} for Exp.~2.
+It implemented most of both pipelines (filter, matching, data cleaning, inference, parsers, statistics, figures, tests) and helped with the writing.
+This saved implementation time, so the group could spend it on the research: reading the related work, choosing the questions, the hypotheses and the two designs, and analysing the results.
+We reviewed the code and kept it only after the checks of Section~4, which found the problems listed there; they were corrected and rechecked.
+The main remaining limitation is that the error categories come from a first labeling pass made with the AI, not yet from two independent human annotators.
 The group takes responsibility for all submitted content.
 
 \begingroup\small
@@ -113,9 +115,10 @@ The group takes responsibility for all submitted content.
 \bibitem{wang2023} Z. Wang, Q. Xie, Y. Feng, Z. Ding, Z. Yang, R. Xia. Is ChatGPT a good sentiment analyzer? A preliminary study. arXiv:2304.04339, April 2023 (v2 February 2024).
 \bibitem{truong2023} T. H. Truong, T. Baldwin, K. Verspoor, T. Cohn. Language models are not naysayers: an analysis of language models on negation benchmarks. *SEM 2023 (arXiv:2306.08189, June 2023).
 \bibitem{garcia2023} I. García-Ferrero, B. Altuna, J. Álvez, I. Gonzalez-Dios, G. Rigau. This is not a Dataset: a large negation benchmark to challenge large language models. EMNLP 2023 (arXiv:2310.15941, October 2023).
-\bibitem{condaqa} A. Ravichander, M. Gardner, A. Marasović. CondaQA: a contrastive reading comprehension dataset for reasoning about negation. EMNLP 2022 (arXiv:2211.00295, November 2022).
 \bibitem{qwen2024} Qwen Team. Qwen2.5 technical report. arXiv:2412.15115, December 2024.
 \bibitem{smollm2} L. Ben Allal et al. SmolLM2: when smol goes big, data-centric training of a small language model. arXiv:2502.02737, February 2025.
+\bibitem{she2023} J. S. She, C. Potts, S. R. Bowman, A. Geiger. ScoNe: benchmarking negation reasoning in language models with fine-tuning and in-context learning. ACL 2023 (arXiv:2305.19426, May 2023).
+\bibitem{liu2019} Y. Liu et al. RoBERTa: a robustly optimized BERT pretraining approach. arXiv:1907.11692, July 2019.
 \bibitem{mcnemar1947} Q. McNemar. Note on the sampling error of the difference between correlated proportions or percentages. Psychometrika, 1947.
 \end{thebibliography}
 \endgroup
