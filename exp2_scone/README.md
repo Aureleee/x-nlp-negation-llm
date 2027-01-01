@@ -36,7 +36,7 @@ Attention au score de 50,4 % du 7B : sur C, il répond presque toujours « non �
 
 ## Relancer le notebook
 
-1. Mettre le dossier `projet_negation_scone` à la racine de son Google Drive, sans changer son nom.
+1. Copier le dossier `exp2_scone` à la racine de son Google Drive et le renommer `projet_negation_scone` (nom attendu par le notebook).
 2. Ouvrir `negation_scone_final.ipynb` avec Google Colab.
 3. Dans le menu Exécution, choisir « Modifier le type d'exécution », puis GPU T4.
 4. Cliquer sur « Tout exécuter » et accepter l'accès à Google Drive.
