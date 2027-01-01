@@ -1,0 +1,14 @@
+AI-USE STATEMENT (draft: complete every [ ])
+
+Models under study: FacebookAI/roberta-large-mnli (version 2a8f12d), Qwen/Qwen2.5-1.5B-Instruct (version 989aa79), Qwen/Qwen2.5-7B-Instruct (version a09a354). They were run on 2026-12-31 (UTC), without random sampling. The Qwen models were used zero-shot; the RoBERTa model is a non-LLM reference.
+
+AI assistant: we used Claude (Anthropic, Claude Opus 5.6) from [start date] to [end date] for [tasks: choosing the dataset, experimental design, code...].
+[Add any other AI tool used by a group member, with its version and dates.]
+
+We incorporated or revised: [the notebook code, ...]. We rejected: [...].
+We verified these outputs by: [only the checks you really did, see parts 7 and 8].
+Main errors found and corrected: [2 or 3 cases: what the AI proposed, how you checked it, what you corrected, what it changed].
+Remaining uncertainty: [for example the small number of sentence templates].
+
+The group designed and carried out [your own contributions] and takes responsibility for the submitted work.
+Contributions: [name: what they did].

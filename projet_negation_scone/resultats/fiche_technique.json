@@ -1,0 +1,33 @@
+{
+  "modeles": {
+    "FacebookAI/roberta-large-mnli": "2a8f12d27941090092df78e4ba6f0928eb5eac98",
+    "Qwen/Qwen2.5-1.5B-Instruct": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "Qwen/Qwen2.5-7B-Instruct": "a09a35458c702b33eeacc393d103063234e8bc28"
+  },
+  "compression": {
+    "Qwen2.5-7B": "4 bits nf4",
+    "Qwen2.5-1.5B": "float16"
+  },
+  "prompts": {
+    "P1": "Assume that {p}. Is it then definitely true that {h}? Answer yes or no.",
+    "P2": "Is it true that if {p}, then {h}? Answer yes or no."
+  },
+  "max_tokens": {
+    "P1": 12,
+    "P2": 12
+  },
+  "taille_lot": 16,
+  "graine": 42,
+  "duos_max": 10,
+  "premiere_reponse_utc": "2026-12-31T12:31:06+00:00",
+  "derniere_reponse_utc": "2026-12-31T12:48:59+00:00",
+  "gpu": "Tesla T4",
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "donnees": {
+    "source": "https://raw.githubusercontent.com/selenashe/ScoNe/b02532a2f4185c6118a57a148455e0750592d8c8/scone_nli/",
+    "sha256_groupes_scone.csv": "d2e7e6a5cef66675a9e84f6bd3671b5d95e12e64a18190cfe731962ad34d8240"
+  },
+  "essai_rapide": false
+}

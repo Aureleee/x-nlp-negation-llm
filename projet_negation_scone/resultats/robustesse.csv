@@ -1,0 +1,6 @@
+modele,prompt,ecart,min_sans_un,max_sans_un,conclusion,ecart_avec_discutables,conclusion_avec_discutables,verdict
+RoBERTa-MNLI,sans_prompt,89.00414937759336,88.52813852813853,90.7725321888412,(repère),89.66789667896678,(repère),même conclusion
+Qwen2.5-1.5B,P1,41.49377593360996,39.743589743589745,43.29004329004329,H1 soutenue,41.32841328413284,H1 soutenue,même conclusion
+Qwen2.5-7B,P1,44.190871369294605,43.48739495798319,45.02164502164502,H1 soutenue,43.17343173431734,H1 soutenue,même conclusion
+Qwen2.5-1.5B,P2,42.946058091286304,40.90909090909091,44.8051948051948,H1 soutenue (contrôle),41.32841328413284,H1 soutenue (contrôle),même conclusion
+Qwen2.5-7B,P2,42.738589211618255,42.016806722689076,43.93939393939394,H1 soutenue (contrôle),41.14391143911439,H1 soutenue (contrôle),même conclusion
